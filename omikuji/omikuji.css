@@ -1,0 +1,237 @@
+/* 色の設定(ここを変えると全体の雰囲気が変わります) */
+:root {
+  --bg: #f6efe3;
+  --vermilion: #c8361d;
+  --wood: #b5835a;
+  --wood-dark: #8a5a34;
+  --ink: #2b2118;
+  --paper: #fffdf7;
+  --rank-color: #c8361d; /* JavaScriptで運勢ごとに書き換える */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+.container {
+  max-width: 480px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 32px 16px 64px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: var(--vermilion);
+  letter-spacing: 0.15em;
+}
+
+.date {
+  margin-top: 4px;
+  color: #7a6a58;
+}
+
+/* ===== おみくじの筒と棒 ===== */
+.tube-wrap {
+  position: relative;
+  width: 120px;
+  height: 280px;
+  margin: 16px auto;
+}
+
+.tube {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 120px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px 14px 10px 10px;
+  background: linear-gradient(90deg, var(--wood-dark), var(--wood) 35%, #d4a77c 55%, var(--wood) 75%, var(--wood-dark));
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform-origin: 50% 80%;
+}
+
+.tube span {
+  writing-mode: vertical-rl;
+  padding: 10px 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  background-color: var(--vermilion);
+  letter-spacing: 0.2em;
+}
+
+/* 筒を振るアニメーション(JavaScriptで shake クラスを付ける) */
+.tube.shake {
+  animation: shake 0.3s ease-in-out 4;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg) translateX(-6px); }
+  75% { transform: rotate(14deg) translateX(6px); }
+}
+
+.stick {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  z-index: 0;
+  width: 26px;
+  height: 160px;
+  padding-top: 8px;
+  border: 1px solid #d8bf95;
+  border-radius: 4px;
+  background-color: #f3e2c4;
+  transform: translate(-50%, 0);
+  transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.stick span {
+  writing-mode: vertical-rl;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--vermilion);
+}
+
+/* 棒が飛び出す(JavaScriptで show クラスを付ける) */
+.stick.show {
+  transform: translate(-50%, -100px);
+}
+
+/* ===== 入力欄とボタン ===== */
+.input-group {
+  display: flex;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #cdb89a;
+  border-radius: 8px;
+  background-color: #fffaf2;
+}
+
+button {
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 800;
+  color: #fff;
+  background-color: var(--vermilion);
+  border-style: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #8a7a66;
+}
+
+/* ===== 結果の紙 ===== */
+.paper {
+  margin-top: 24px;
+  padding: 28px 24px;
+  background-color: var(--paper);
+  border: 6px double var(--rank-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  animation: fade-up 0.6s ease-out;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.paper-number {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #7a6a58;
+}
+
+.rank {
+  margin: 12px auto;
+  writing-mode: vertical-rl;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--rank-color);
+  letter-spacing: 0.1em;
+}
+
+.message {
+  line-height: 1.8;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  padding: 16px 0;
+  text-align: left;
+  border-top: 1px solid #e6d8c2;
+  border-bottom: 1px solid #e6d8c2;
+}
+
+.details dt {
+  font-weight: 800;
+  color: var(--rank-color);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.swatch {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 4px;
+  vertical-align: -0.1em;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+}
+
+/* 大吉のときだけ紙が光る */
+.paper.great {
+  animation: fade-up 0.6s ease-out, glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(255, 200, 60, 0.4); }
+  to { box-shadow: 0 0 34px rgba(255, 190, 40, 0.95); }
+}
+
+#tweet-area {
+  margin-top: 16px;
+}
+
+/* 動きを減らす設定の人にはアニメーションを控える */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

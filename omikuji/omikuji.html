@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="今日のおみくじ">
+  <meta
+    property="og:description"
+    content="名前と今日の日付から運勢を占う「今日のおみくじ」サイトです。"
+  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="omikuji.css">
+  <title>今日のおみくじ</title>
+</head>
+<body>
+  <div class="container">
+    <h1>今日のおみくじ</h1>
+    <p id="today" class="date"></p>
+
+    <!-- おみくじの筒と棒 -->
+    <div class="tube-wrap">
+      <div id="stick" class="stick"><span id="stick-number"></span></div>
+      <div id="tube" class="tube"><span>御神籤</span></div>
+    </div>
+
+    <p>名前を入れておみくじを引いてください</p>
+    <div class="input-group">
+      <input type="text" id="user-name" size="40" maxlength="20">
+      <button id="draw">おみくじを引く</button>
+    </div>
+    <p class="hint">同じ日・同じ名前なら、何度引いても同じ結果になります</p>
+
+    <div id="result-area"></div>
+    <div id="tweet-area"></div>
+  </div>
+  <script src="omikuji.js"></script>
+</body>
+</html>
